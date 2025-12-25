@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   build: {
     outDir: resolve(__dirname, '..', 'dist'),
     sourcemap: process.env.NODE_ENV === 'development',
@@ -12,9 +12,13 @@ export default defineConfig({
       },
       output: {
         entryFileNames: '[name].js',
-        format: 'es',
+        format: 'iife',
+        inlineDynamicImports: true,
       },
     },
   },
   publicDir: 'public',
-});
+  define: {
+    'process.env.NODE_ENV': JSON.stringify(mode),
+  },
+}));
