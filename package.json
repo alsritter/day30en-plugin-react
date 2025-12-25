@@ -1,0 +1,54 @@
+{
+  "name": "day30en-plugin-react",
+  "version": "1.0.0",
+  "description": "30Day English - Vocabulary Helper Chrome Extension with React + Vite",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm clean && pnpm -r build && node scripts/build-manifest.mjs",
+    "build:zip": "pnpm build && node scripts/zip-extension.mjs",
+    "zip": "node scripts/zip-extension.mjs",
+    "clean": "rimraf dist",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "postbuild": "echo '✅ Build complete! Load the dist/ folder in Chrome.'"
+  },
+  "keywords": [
+    "chrome-extension",
+    "vocabulary",
+    "english",
+    "react",
+    "vite"
+  ],
+  "author": "",
+  "license": "MIT",
+  "packageManager": "pnpm@10.23.0",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "@types/node": "^20.12.7",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.0",
+    "@typescript-eslint/eslint-plugin": "^7.8.0",
+    "@typescript-eslint/parser": "^7.8.0",
+    "@vitejs/plugin-react-swc": "^3.6.0",
+    "archiver": "^7.0.1",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.34.1",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "prettier": "^3.2.5",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.11"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
